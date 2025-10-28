@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./CSS/style.css">
+    <title>Learn Chinese</title>
+</head>
+
+<body>
+    <div class="wrapper">
+        <header>
+            <h1>Learn Chinese</h1>
+        </header>
+
+        <nav class="main-nav">
+            <ul>
+                <li><a href="#Pinyin">Pinyin</a></li>
+                <li><a href="#Tones">Tones</a></li>
+                <li><a href="#Characters">Characters</a></li>
+                <li><a href="#Greetings">Greetings</a></li>
+                <li><a href="#Numbers">Numbers</a></li>
+                <li><a href="#Basic Grammar">Grammar</a></li>
+                <li><a href="#Culture">Culture</a></li>
+                <li><a href="#Useful Expressions">Useful Expressions</a></li>
+            </ul>
+        </nav>
+
+        <main id="app" class="main-content">
+            <section v-for="(item, i) in packages" :key="i" :id="item.package" class="card" @click="item.isFlipped = !item.isFlipped">
+                <h2 v-if="!item.isFlipped">{{ item.package }}</h2>
+                <p v-else>{{ item.usage }}</p>
+                <img :src="item.img" alt="Illustration" v-if="item.img">
+                <p>Learn more: <a :href="item.link" target="_blank">{{ item.package }}</a></p>
+                <p v-html="item.note"></p>
+            </section>
+
+        </main>
+
+        <aside class="main-sidebar">
+            <dl>
+                <dt>Why learn Chinese?</dt>
+                <dd>Over one billion people speak Chinese. It opens cultural and professional opportunities</dd>
+                <dt>Start easily</dt>
+                <dd>Master Pinyin, tones, and basic characters to communicate quickly</dd>
+                <dt>Progressive learning</dt>
+                <dd>From simple phrases to advanced grammar and vocabulary, progress step by step</dd>
+            </dl>
+        </aside>
+
+        <footer>&copy; Web Project - Learn Chinese - Tiphaine Peran</footer>
+    </div>
+
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+    <script src="./data/script.js"></script>
+
+    <script>
+        packages.forEach(item => item.isFlipped = false);
+        const app = Vue.createApp({
+            data() {
+                return {
+                    mainHeading: "Chinese Learning Topics",
+                    packages
+                }
+            }
+        }).mount("#app");
+    </script>
+</body>
+
+</html>
